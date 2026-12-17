@@ -24,6 +24,10 @@ import { MANAGER_PROFILES, type Employee } from "@/types/performance";
 
 type SelectedRole = "manager" | "employee" | null;
 
+// TODO(security): Prototype demo autofill hints for quick evaluation; remove in production.
+const DEMO_MANAGER_PASS = "manager@2026";
+const DEMO_EMPLOYEE_PASS = "employee@2026";
+
 export default function LoginPage() {
   const router = useRouter();
   const { session, isHydrated, loginAsManager, loginAsEmployee } = useAuth();
@@ -241,7 +245,11 @@ export default function LoginPage() {
               <div className="animate-crystal-fade-up mt-6 space-y-4">
                 <button
                   type="button"
-                  onClick={() => setSelectedRole("manager")}
+                  onClick={() => {
+                    setSelectedRole("manager");
+                    setManagerPassword(DEMO_MANAGER_PASS);
+                    setManagerError(null);
+                  }}
                   className="group flex w-full items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-6 text-left shadow-sm transition hover:border-[#0B1F48] hover:shadow-md"
                 >
                   <div className="flex items-start gap-4">
@@ -265,7 +273,11 @@ export default function LoginPage() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedRole("employee")}
+                  onClick={() => {
+                    setSelectedRole("employee");
+                    setEmployeePassword(DEMO_EMPLOYEE_PASS);
+                    setEmployeeError(null);
+                  }}
                   className="group flex w-full items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-6 text-left shadow-sm transition hover:border-[#F5B81C] hover:shadow-md"
                 >
                   <div className="flex items-start gap-4">
@@ -383,6 +395,26 @@ export default function LoginPage() {
                         )}
                       </button>
                     </div>
+                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                      <span>
+                        Hint:{" "}
+                        <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono font-semibold text-[#0B1F48]">
+                          {DEMO_MANAGER_PASS}
+                        </code>
+                      </span>
+                      {managerPassword !== DEMO_MANAGER_PASS && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setManagerPassword(DEMO_MANAGER_PASS);
+                            setManagerError(null);
+                          }}
+                          className="font-bold text-[#0B1F48] underline underline-offset-2"
+                        >
+                          Autofill
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -489,6 +521,26 @@ export default function LoginPage() {
                           <Eye className="h-4 w-4" />
                         )}
                       </button>
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                      <span>
+                        Hint:{" "}
+                        <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono font-semibold text-[#0B1F48]">
+                          {DEMO_EMPLOYEE_PASS}
+                        </code>
+                      </span>
+                      {employeePassword !== DEMO_EMPLOYEE_PASS && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmployeePassword(DEMO_EMPLOYEE_PASS);
+                            setEmployeeError(null);
+                          }}
+                          className="font-bold text-[#0B1F48] underline underline-offset-2"
+                        >
+                          Autofill
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

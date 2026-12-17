@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --crystal-navy: #0b1f48;
+  --crystal-navy-deep: #09183a;
+  --crystal-gold: #f5b81c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-crystal-navy: var(--crystal-navy);
+  --color-crystal-navy-deep: var(--crystal-navy-deep);
+  --color-crystal-gold: var(--crystal-gold);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@keyframes crystalFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crystalProgressFill {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes crystalPulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+.animate-crystal-fade-up {
+  animation: crystalFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-crystal-progress {
+  animation: crystalProgressFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crystal-glow {
+  animation: crystalPulseGlow 1.8s ease-in-out infinite;
+}
+
+/* Sleek custom scrollbar for modals, dropdowns, and sidebar */
+.crystal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 31, 72, 0.25) transparent;
+}
+
+.crystal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.crystal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.crystal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(11, 31, 72, 0.22);
+  border-radius: 9999px;
+}
+
+.crystal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(11, 31, 72, 0.42);
+}
+
+.crystal-scrollbar-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.crystal-scrollbar-dark::-webkit-scrollbar {
+  width: 5px;
+}
+
+.crystal-scrollbar-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.crystal-scrollbar-dark::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+}
